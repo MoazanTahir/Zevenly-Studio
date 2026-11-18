@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { InterestOption } from "@/config/site";
+import { InterestOption, siteConfig } from "@/config/site";
 import { LiquidSelect } from "./LiquidSelect";
 
 export function ContactForm({
@@ -17,7 +17,6 @@ export function ContactForm({
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [referenceCode, setReferenceCode] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
   const [whatsappFollowupUrl, setWhatsappFollowupUrl] = useState<string | null>(null);
 
@@ -26,7 +25,6 @@ export function ContactForm({
     if (submitting) return;
 
     setStatusMessage(null);
-    setReferenceCode(null);
     setWhatsappFollowupUrl(null);
     setIsError(false);
 
@@ -38,15 +36,18 @@ export function ContactForm({
       return;
     }
 
+    const submittedName = name.trim();
+    const selectedInterest = interest;
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(),
+          name: submittedName,
           email: email.trim(),
-          interest,
+          interest: selectedInterest,
           project: project.trim(),
           website: honeypot,
         }),
@@ -60,13 +61,14 @@ export function ContactForm({
       }
 
       setIsError(false);
-      setReferenceCode(data.referenceCode);
       setStatusMessage(
         "Inquiry sent successfully! Our engineering team has received your details and will respond shortly."
       );
-      if (data.whatsappUrl) {
-        setWhatsappFollowupUrl(data.whatsappUrl);
-      }
+      setWhatsappFollowupUrl(
+        siteConfig.getWhatsAppUrl(
+          `Hi Zevenly Studio! I'm ${submittedName} and I just submitted an inquiry regarding "${selectedInterest}".`
+        )
+      );
       setName("");
       setEmail("");
       setProject("");
@@ -175,18 +177,15 @@ export function ContactForm({
             marginTop: "16px",
             padding: "16px 18px",
             borderRadius: "14px",
-            border: `1px solid ${isError ? "#AC3D12" : "#15803d"}`,
-            backgroundColor: isError ? "rgba(172, 61, 18, 0.08)" : "rgba(21, 128, 61, 0.09)",
+            border: `1px solid ${isError ? "#AC3D12" : "rgba(217, 84, 30, 0.38)"}`,
+            backgroundColor: isError
+              ? "rgba(172, 61, 18, 0.08)"
+              : "rgba(217, 84, 30, 0.07)",
             color: isError ? "#AC3D12" : "#111111",
             fontSize: "0.95rem",
             lineHeight: 1.5,
           }}
         >
-          {referenceCode && (
-            <div style={{ fontWeight: 700, marginBottom: "4px", color: "#15803d" }}>
-              ✓ Reference ID: {referenceCode}
-            </div>
-          )}
           <p style={{ margin: 0 }}>{statusMessage}</p>
           {whatsappFollowupUrl && (
             <a

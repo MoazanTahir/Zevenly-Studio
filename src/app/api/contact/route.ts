@@ -80,13 +80,31 @@ export async function POST(req: NextRequest) {
     }
 
     const whatsappMessage =
-      `Hello ${siteConfig.name} (Ref: ${lead.referenceCode}),\n\n` +
+      `Hello ${siteConfig.name},\n\n` +
       `I'm ${name}.\nEmail: ${email}\nStarting point: ${interest}\n\n${project}`;
+
+    const ntfyTopic = process.env.NTFY_TOPIC?.trim();
+    if (ntfyTopic) {
+      const safeTitleName = name.replace(/[^\x20-\x7E]/g, "").trim() || "Client";
+      try {
+        await fetch(`https://ntfy.sh/${encodeURIComponent(ntfyTopic)}`, {
+          method: "POST",
+          headers: {
+            Title: `New Zevenly Lead: ${safeTitleName}`,
+            Priority: "high",
+            Tags: "rocket,moneybag",
+            Click: `${siteConfig.url}/admin`,
+          },
+          body: `Name: ${name}\nInterest: ${interest}\nEmail: ${email}\nDetails: ${project}`,
+        });
+      } catch (err) {
+        console.error("ntfy notification failed:", err);
+      }
+    }
 
     return NextResponse.json(
       {
         success: true,
-        referenceCode: lead.referenceCode,
         whatsappUrl: siteConfig.getWhatsAppUrl(whatsappMessage),
       },
       { status: 201 }
