@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  EDITOR
+}
+
+model AdminUser {
+  id              String         @id @default(cuid())
+  email           String         @unique
+  passwordHash    String
+  role            AdminRole      @default(SUPER_ADMIN)
+  tokenVersion    Int            @default(0)
+  failedAttempts  Int            @default(0)
+  lockedUntil     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  sessions        AdminSession[]
+}
+
+model AdminSession {
+  id          String    @id @default(cuid())
+  userId      String
+  user        AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  ipHash      String?
+  userAgent   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ContactLead {
+  id             String     @id @default(cuid())
+  referenceCode  String     @unique
+  name           String     @db.VarChar(100)
+  email          String     @db.VarChar(200)
+  phone          String?    @db.VarChar(40)
+  interest       String     @db.VarChar(120)
+  project        String     @db.Text
+  status         LeadStatus @default(NEW)
+  internalNotes  String?    @db.Text
+  emailNotified  Boolean    @default(false)
+  ipHash         String?    @db.VarChar(64)
+  userAgent      String?    @db.Text
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([email])
+}
+
+model VisitorEvent {
+  id          String   @id @default(cuid())
+  sessionId   String   @db.VarChar(80)
+  eventType   String   @db.VarChar(50)  // PAGE_VIEW | BUTTON_CLICK | SERVICE_CLICK | WHATSAPP_CLICK | FORM_SUBMIT
+  label       String   @db.VarChar(200) // e.g., "Hero: Find my starting point" or "Service: AI Voice Agents"
+  path        String   @db.VarChar(200)
+  ipHash      String?  @db.VarChar(64)
+  userAgent   String?  @db.Text
+  dayOfWeek   String   @db.VarChar(20)  // e.g., "Wednesday"
+  monthName   String   @db.VarChar(20)  // e.g., "November"
+  year        Int
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([eventType])
+  @@index([sessionId])
+}
