@@ -8,7 +8,7 @@ export default function NotFound() {
         This page doesn&apos;t exist.
       </h1>
       <p className="text-[#656158] max-w-md mb-8">
-        The link may have moved or been retired. Return to Zevriko Systems to
+        The link may have moved or been retired. Return to Zevenly Systems to
         continue exploring.
       </p>
       <Link href="/" className="btn-primary">

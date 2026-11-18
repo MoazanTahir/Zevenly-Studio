@@ -1,4 +1,4 @@
-name: Zevriko CI Verification
+name: Zevenly CI Verification
 
 on:
   push:

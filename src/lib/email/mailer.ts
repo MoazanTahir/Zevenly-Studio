@@ -39,7 +39,7 @@ export async function sendLeadNotificationEmail(
       from: process.env.NOTIFY_EMAIL_FROM || process.env.SMTP_USER,
       to: process.env.NOTIFY_EMAIL_TO,
       replyTo: lead.email,
-      subject: `[Zevriko Lead ${lead.referenceCode}] ${lead.interest} — ${lead.name}`,
+      subject: `[Zevenly Lead ${lead.referenceCode}] ${lead.interest} — ${lead.name}`,
       text: [
         `New Lead Received (${lead.referenceCode})`,
         `Name: ${lead.name}`,

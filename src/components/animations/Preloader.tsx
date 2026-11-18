@@ -14,7 +14,7 @@ export function Preloader() {
       const tl = gsap.timeline({
         onComplete: () => {
           document.getElementById("site-header")?.classList.add("show");
-          window.dispatchEvent(new Event("zevriko:ready"));
+          window.dispatchEvent(new Event("Zevenly:ready"));
         },
       });
       tl.to(".loader-dot", {
