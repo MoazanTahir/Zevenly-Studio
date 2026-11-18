@@ -167,16 +167,28 @@ function sanitizeWhatsAppNumber(raw?: string): string {
 const validatedWhatsApp = sanitizeWhatsAppNumber(
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
 );
-
+function sanitizeSiteUrl(raw?: string): string {
+  const cleaned = (raw ?? "").trim();
+  try {
+    return new URL(cleaned).origin;
+  } catch {
+    return "https://zevenly-studio.vercel.app";
+  }
+}
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME || "Zevenly Studio",
+  name:
+    process.env.NEXT_PUBLIC_SITE_NAME &&
+    !process.env.NEXT_PUBLIC_SITE_NAME.includes("http")
+      ? process.env.NEXT_PUBLIC_SITE_NAME
+      : "Zevenly Studio",
   tagline: "Engineered for What's Next.",
   heroHeadline: "Less busywork. Better systems. More room for real business.",
   description:
     "Custom AI workflows, calling agents, mobile apps, and scalable business systems.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@zevenly.studio",
-  displayPhone: process.env.NEXT_PUBLIC_DISPLAY_PHONE || "+92 300 0000000",
+  url: sanitizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+  contactEmail:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "zevenlystudio@gmail.com",
+  displayPhone: process.env.NEXT_PUBLIC_DISPLAY_PHONE || "+92 328 7124352",
   whatsappNumber: validatedWhatsApp,
   getWhatsAppUrl(prefilledText?: string): string {
     const base = `https://wa.me/${this.whatsappNumber}`;
