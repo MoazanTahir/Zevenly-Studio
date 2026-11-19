@@ -4,22 +4,22 @@ import { useEffect } from "react";
 
 function buildMask(text: string) {
   const c = document.createElement("canvas");
-  c.width = 1100;
+  c.width = 1350;
   c.height = 340;
   const pen = c.getContext("2d");
   if (!pen) return [];
-  pen.font = '700 245px "Space Grotesk", Arial, sans-serif';
+  pen.font = '700 225px "Space Grotesk", Arial, sans-serif';
   pen.textAlign = "center";
   pen.textBaseline = "middle";
   pen.fillStyle = "#fff";
-  pen.fillText(text, 550, 170);
-  const data = pen.getImageData(0, 0, 1100, 340).data;
+  pen.fillText(text, 675, 170);
+  const data = pen.getImageData(0, 0, 1350, 340).data;
   const xy: [number, number][] = [];
-  let minX = 1100, maxX = 0, minY = 340, maxY = 0;
+  let minX = 1350, maxX = 0, minY = 340, maxY = 0;
 
   for (let y = 0; y < 340; y += 2) {
-    for (let x = 0; x < 1100; x += 2) {
-      if ((data[(y * 1100 + x) * 4 + 3] ?? 0) > 125) {
+    for (let x = 0; x < 1350; x += 2) {
+      if ((data[(y * 1350 + x) * 4 + 3] ?? 0) > 125) {
         xy.push([x, y]);
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
@@ -54,18 +54,33 @@ export function ParticleSwarmManager() {
     const articles = [...painSection.querySelectorAll<HTMLElement>("article")];
     const painSlot = document.getElementById("pain-particle-slot");
     const journeySlot = document.getElementById("journey-particle-slot");
+    const capabilitiesSlot = document.getElementById("capabilities-particle-slot");
     const contactSlot = document.getElementById("contact-particle-slot");
     const counter = document.getElementById("pain-counter");
 
     if (!painSlot || !journeySlot || !contactSlot || !counter) return;
 
-    const slots = [heroSlot, painSlot, journeySlot, contactSlot];
+    const slots = [
+      heroSlot,
+      painSlot,
+      journeySlot,
+      ...(capabilitiesSlot ? [capabilitiesSlot] : []),
+      contactSlot,
+    ];
     const originalParent = originalCanvas.parentElement;
 
     document.body.appendChild(originalCanvas);
     originalCanvas.className = "travelling-swarm";
 
-    const WORDS = ["boring.", "repeat.", "stalled.", "unused.", "build.", "better."];
+    const WORDS = [
+      "boring.",
+      "repeat.",
+      "stalled.",
+      "unused.",
+      "build.",
+      "capabilities.",
+      "better.",
+    ];
     const masks = new Map(WORDS.map((w) => [w, buildMask(w)]));
 
     interface Particle {

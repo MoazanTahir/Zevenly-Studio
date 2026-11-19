@@ -14,7 +14,7 @@ import { WorkflowSection } from "@/components/sections/WorkflowSection";
 import { MarqueeSection } from "@/components/sections/MarqueeSection";
 import { StartingPointSection } from "@/components/sections/StartingPointSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-
+import { CapabilitiesDirectorySection } from "@/components/sections/CapabilitiesDirectorySection";
 export default function HomePage() {
   const [selectedInterest, setSelectedInterest] = useState<InterestOption>(
     "Find the right first step"
@@ -34,6 +34,7 @@ export default function HomePage() {
         <WorkflowSection />
         <MarqueeSection />
         <StartingPointSection onSelectInterest={setSelectedInterest} />
+        <CapabilitiesDirectorySection />
         <ContactSection
           interest={selectedInterest}
           onInterestChange={setSelectedInterest}

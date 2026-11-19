@@ -12,9 +12,39 @@ export const INTEREST_OPTIONS = [
   "Private Company AI Assistant",
   "Live Operations Dashboard",
   "Automated Lead & Sales Pipelines",
-  "Eliminate manual data entry & repetitive ops",
-  "Fix slow, outdated, or disconnected tools",
-  "Scale lead capture & 24/7 customer response",
+  "End-to-End Mobile App Engineering",
+  "Native Android App Engineering",
+  "Native iOS App Engineering",
+  "Cross-Platform Mobile Systems",
+  "Flutter & Dart App Architecture",
+  "Offline-First Field & Consumer Apps",
+  "Bespoke Business Software",
+  "Multi-Tenant SaaS Platforms",
+  "Headless CMS & Content Engines",
+  "Custom CRM & Sales Portals",
+  "Enterprise ERP & Operations Suites",
+  "High-Speed Next.js Web Platforms",
+  "Full-Stack Web Applications",
+  "React Native Mobile Ecosystems",
+  "E-Commerce & Checkout Platforms",
+  "Progressive Web Apps (PWA)",
+  "API & Third-Party System Integrations",
+  "Custom AI Product Engineering",
+  "Autonomous AI Agents",
+  "24/7 Voice AI Calling Agents",
+  "End-to-End AI Workflow Automation",
+  "Context-Aware Support Chatbots",
+  "Private Knowledge & RAG Assistants",
+  "Product UI/UX & Design Systems",
+  "Custom Chrome & Browser Extensions",
+  "Interactive WebGL & Motion Interfaces",
+  "Figma-to-Production Frontend Systems",
+  "Dedicated Mobile App Engineers",
+  "Dedicated Flutter Specialists",
+  "Dedicated React Native Engineers",
+  "Dedicated Node.js & Backend Engineers",
+  "Dedicated iOS Swift Engineers",
+  "Dedicated Android Kotlin Engineers",
 ] as const;
 
 export type InterestOption = (typeof INTEREST_OPTIONS)[number];
@@ -159,6 +189,84 @@ export const ZEVENLY_SERVICES: ServiceItem[] = [
   },
 ];
 
+export interface ServiceDirectoryGroup {
+  code: string;
+  category: string;
+  items: InterestOption[];
+}
+
+export const SERVICE_DIRECTORY: ServiceDirectoryGroup[] = [
+  {
+    code: "01",
+    category: "Mobile applications",
+    items: [
+      "End-to-End Mobile App Engineering",
+      "Native Android App Engineering",
+      "Native iOS App Engineering",
+      "Cross-Platform Mobile Systems",
+      "Flutter & Dart App Architecture",
+      "Offline-First Field & Consumer Apps",
+    ],
+  },
+  {
+    code: "02",
+    category: "Custom software",
+    items: [
+      "Bespoke Business Software",
+      "Multi-Tenant SaaS Platforms",
+      "Headless CMS & Content Engines",
+      "Custom CRM & Sales Portals",
+      "Enterprise ERP & Operations Suites",
+    ],
+  },
+  {
+    code: "03",
+    category: "Web development",
+    items: [
+      "High-Speed Next.js Web Platforms",
+      "Full-Stack Web Applications",
+      "React Native Mobile Ecosystems",
+      "E-Commerce & Checkout Platforms",
+      "Progressive Web Apps (PWA)",
+      "API & Third-Party System Integrations",
+    ],
+  },
+  {
+    code: "04",
+    category: "Artificial intelligence",
+    items: [
+      "Custom AI Product Engineering",
+      "Autonomous AI Agents",
+      "24/7 Voice AI Calling Agents",
+      "End-to-End AI Workflow Automation",
+      "Context-Aware Support Chatbots",
+      "Private Knowledge & RAG Assistants",
+    ],
+  },
+  {
+    code: "05",
+    category: "Design & extensions",
+    items: [
+      "Product UI/UX & Design Systems",
+      "Custom Chrome & Browser Extensions",
+      "Interactive WebGL & Motion Interfaces",
+      "Figma-to-Production Frontend Systems",
+    ],
+  },
+  {
+    code: "06",
+    category: "Extend your team",
+    items: [
+      "Dedicated Mobile App Engineers",
+      "Dedicated Flutter Specialists",
+      "Dedicated React Native Engineers",
+      "Dedicated Node.js & Backend Engineers",
+      "Dedicated iOS Swift Engineers",
+      "Dedicated Android Kotlin Engineers",
+    ],
+  },
+];
+
 function sanitizeWhatsAppNumber(raw?: string): string {
   const digits = (raw ?? "").replace(/\D/g, "");
   return digits.length >= 10 && digits.length <= 15 ? digits : "923000000000";
@@ -167,6 +275,7 @@ function sanitizeWhatsAppNumber(raw?: string): string {
 const validatedWhatsApp = sanitizeWhatsAppNumber(
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
 );
+
 function sanitizeSiteUrl(raw?: string): string {
   const cleaned = (raw ?? "").trim();
   try {
@@ -175,6 +284,7 @@ function sanitizeSiteUrl(raw?: string): string {
     return "https://zevenly-studio.vercel.app";
   }
 }
+
 export const siteConfig = {
   name:
     process.env.NEXT_PUBLIC_SITE_NAME &&
