@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Syne } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
+import { SERVICE_DIRECTORY, siteConfig } from "@/config/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,12 +27,43 @@ const syne = Syne({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Software Engineering & AI`,
+    default: `${siteConfig.name} — Custom Web, Mobile App & AI Automation Agency`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: `${siteConfig.description} ${siteConfig.tagline}`,
+  description:
+    "Zevenly Studio engineers high-converting Next.js websites, iOS & Android mobile apps, custom SaaS platforms, AI voice calling agents, and end-to-end workflow automations.",
+  keywords: [
+    "Zevenly",
+    "Zevenly Studio",
+    "AI automation agency",
+    "AI voice calling agents",
+    "custom web development",
+    "Next.js development agency",
+    "mobile app development",
+    "React Native development",
+    "custom SaaS development",
+    "software engineering studio",
+    "software agency Islamabad",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   alternates: { canonical: "/" },
-  icons: {  
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
+  },
+  icons: {
     icon: [
       {
         url: `data:image/svg+xml,${encodeURIComponent(
@@ -46,14 +77,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_US",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Software Engineering & AI`,
+    title: `${siteConfig.name} — Custom Web, Mobile App & AI Automation Agency`,
     description: siteConfig.heroHeadline,
     url: siteConfig.url,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Software Engineering & AI`,
+    title: `${siteConfig.name} — Custom Web, Mobile App & AI Automation Agency`,
     description: siteConfig.heroHeadline,
   },
 };
@@ -61,13 +93,41 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const allCapabilities = SERVICE_DIRECTORY.flatMap((group) => group.items);
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     name: siteConfig.name,
     url: siteConfig.url,
+    email: siteConfig.contactEmail,
+    telephone: siteConfig.displayPhone,
     description: siteConfig.description,
     slogan: siteConfig.tagline,
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Islamabad",
+      addressRegion: "ICT",
+      addressCountry: "PK",
+    },
+    areaServed: "Worldwide",
+    knowsAbout: allCapabilities,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Engineering & AI Capabilities",
+      itemListElement: SERVICE_DIRECTORY.map((group) => ({
+        "@type": "OfferCatalog",
+        name: group.category,
+        itemListElement: group.items.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service,
+          },
+        })),
+      })),
+    },
   };
 
   return (
