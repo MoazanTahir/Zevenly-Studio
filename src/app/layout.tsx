@@ -71,6 +71,10 @@ export const metadata: Metadata = {
         )}`,
         type: "image/svg+xml",
       },
+      {
+        url: "/icon.svg?v=2",
+        type: "image/svg+xml",
+      },
     ],
     shortcut: "/icon.svg?v=2",
     apple: "/icon.svg?v=2",
@@ -100,6 +104,7 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/icon.svg?v=2`,
     email: siteConfig.contactEmail,
     telephone: siteConfig.displayPhone,
     description: siteConfig.description,
