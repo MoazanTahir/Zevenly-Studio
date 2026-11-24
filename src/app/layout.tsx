@@ -100,13 +100,25 @@ export default function RootLayout({
     },
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: siteConfig.name,
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": `${siteConfig.url}/#organization`,
+      name: "Zevenly Studio",
+      alternateName: "Zevenly",
       url: siteConfig.url,
-      logo: `${siteConfig.url}/icon`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/icon`,
+        width: 96,
+        height: 96,
+      },
+      founder: {
+        "@type": "Person",
+        name: "Moazan Tahir",
+      },
       email: siteConfig.contactEmail,
       telephone: siteConfig.displayPhone,
-      description: siteConfig.description,
+      description:
+        "Zevenly Studio (Zevenly) is a custom web development, mobile app engineering, and AI automation agency specializing in Next.js web platforms, iOS and Android apps, custom SaaS, and AI voice calling agents.",
       slogan: siteConfig.tagline,
       priceRange: "$$",
       address: {
@@ -116,6 +128,12 @@ export default function RootLayout({
         addressCountry: "PK",
       },
       areaServed: "Worldwide",
+      sameAs: [
+        // Jab yeh profiles bana lo toh unke exact URLs yahan daal dena:
+        // "https://www.linkedin.com/company/zevenly-studio",
+        // "https://github.com/zevenly-studio",
+        // "https://x.com/zevenlystudio",
+      ],
       knowsAbout: allCapabilities,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -132,6 +150,28 @@ export default function RootLayout({
           })),
         })),
       },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is Zevenly Studio?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Zevenly Studio (also referred to as Zevenly) is a software engineering and AI automation agency that builds custom Next.js websites, iOS and Android mobile applications, SaaS platforms, AI voice calling agents, and end-to-end business workflow automations.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What services does Zevenly offer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Zevenly Studio offers custom web development, cross-platform and native mobile app engineering, multi-tenant SaaS development, autonomous AI agents, 24/7 AI voice calling systems, and CRM/ERP workflow integrations.",
+          },
+        },
+      ],
     },
   ];
 
