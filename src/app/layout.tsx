@@ -90,41 +90,50 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const allCapabilities = SERVICE_DIRECTORY.flatMap((group) => group.items);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/icon`,
-    email: siteConfig.contactEmail,
-    telephone: siteConfig.displayPhone,
-    description: siteConfig.description,
-    slogan: siteConfig.tagline,
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Islamabad",
-      addressRegion: "ICT",
-      addressCountry: "PK",
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Zevenly Studio",
+      alternateName: ["Zevenly", "Zevenly Studio Agency"],
+      url: siteConfig.url,
     },
-    areaServed: "Worldwide",
-    knowsAbout: allCapabilities,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Engineering & AI Capabilities",
-      itemListElement: SERVICE_DIRECTORY.map((group) => ({
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}/icon`,
+      email: siteConfig.contactEmail,
+      telephone: siteConfig.displayPhone,
+      description: siteConfig.description,
+      slogan: siteConfig.tagline,
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Islamabad",
+        addressRegion: "ICT",
+        addressCountry: "PK",
+      },
+      areaServed: "Worldwide",
+      knowsAbout: allCapabilities,
+      hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: group.category,
-        itemListElement: group.items.map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: service,
-          },
+        name: "Engineering & AI Capabilities",
+        itemListElement: SERVICE_DIRECTORY.map((group) => ({
+          "@type": "OfferCatalog",
+          name: group.category,
+          itemListElement: group.items.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: service,
+            },
+          })),
         })),
-      })),
+      },
     },
-  };
+  ];
 
   return (
     <html
